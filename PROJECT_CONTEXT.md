@@ -469,5 +469,4 @@ and 4 of §13 where they differ.
 ### Write-up
 
 A plain-language write-up of the project (what it is, why, flow, architecture,
-hosting, how to try it) was sent to a startup contact on 2 December 2026, along
-with the live link.
+hosting, how to try it) was prepared on 2 December 2026 to share with the live link.
