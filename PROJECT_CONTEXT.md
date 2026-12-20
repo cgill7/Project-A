@@ -415,3 +415,59 @@ fund base is normal — that is what a currency or hedged share class is, and
 hedged, because the SRRI then carries unhedged FX volatility. §8 calls currency
 mismatch blocking, but that rule concerns the share class versus **the NAV file**,
 and a NAV file carries no currency — so §8 as written is not implementable.
+
+---
+
+## 15. Deployment and repo setup (2 December 2026)
+
+The demo is deployed and live. This supersedes the hosting notes in §3 and items 2
+and 4 of §13 where they differ.
+
+### Repos
+
+- **Working repo for the demo: `github.com/cgill7/Project-A`** (a fork of
+  `s1ddarth/Project-A`). Both deployments build from this fork's `main`.
+- The fork was fast-forwarded to upstream `7bffee8` (PR #47) on 2 December 2026.
+  Its only commit on top of upstream is `e61f890`, which adds the root `vercel.json`.
+- To pick up upstream work later: `git fetch upstream && git merge upstream/main`,
+  then push to the fork.
+
+### Live URLs
+
+| Part | URL | Platform |
+|---|---|---|
+| Frontend | https://project-a-beige-eta.vercel.app | Vercel (Hobby), project `project-a` |
+| Backend | https://srri-service.onrender.com | Render, service `srri-service` |
+
+`GET https://srri-service.onrender.com/health` returns the engine name and version
+(3.0.0 at deploy time).
+
+### Backend (Render)
+
+- Created by hand as a Web Service, **not** from `backend/render.yaml`. That
+  blueprint still points at `s1ddarth/Project-A` and the paid Starter plan.
+- Runtime Docker, root directory `backend`, Dockerfile `./Dockerfile`, region
+  **Frankfurt**, **Free** plan, health check path `/health`.
+- Env vars: `CORS_ORIGINS=https://project-a-beige-eta.vercel.app,http://localhost:5173`.
+  Any new frontend origin must be added here, or every browser call fails with a
+  CORS error.
+- Connected as a public Git repository, so **pushes do not auto-deploy**. Use
+  "Manual Deploy" in the Render dashboard after pushing backend changes.
+- The free plan sleeps after about 15 minutes idle; the first request after that
+  takes roughly 50 seconds. Hit `/health` before a demo.
+
+### Frontend (Vercel)
+
+- Builds from the **repo root**, using the root `vercel.json` added in `e61f890`
+  (install and build run inside `frontend/`, output `frontend/dist`, same SPA
+  rewrites as `frontend/vercel.json`). The Vercel Root Directory is left at `./`.
+- Env var: `VITE_API_URL=https://srri-service.onrender.com`. Vite bakes this in at
+  build time, so changing it needs a redeploy.
+- The Vercel GitHub app is installed on the fork, so pushes to `main` deploy
+  automatically.
+
+### Write-up
+
+A plain-language write-up of the project (what it is, why, flow, architecture,
+hosting, how to try it) was sent to a startup contact on 2 December 2026, along
+with the live link.
